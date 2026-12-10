@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test refleksu</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #18181b;
+  color: white;
+  user-select: none;
+}
+
+#area {
+  flex: 1;
+  min-height: 65vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 24px;
+  text-align: center;
+  transition: background-color 0.15s ease;
+}
+
+#area.idle { background: #1e293b; }
+#area.waiting { background: #b91c1c; }
+#area.ready.level1 { background: #15803d; }
+#area.ready.level2 { background: #2563eb; }
+#area.ready.level3 { background: #7e22ce; }
+#area.ready.level4 { background: #ea580c; }
+#area.ready.level5 { background: #db2777; }
+#area.early { background: #b45309; }
+#area.finished { background: #0f766e; }
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  margin-bottom: 12px;
+}
+
+p {
+  font-size: 1.15rem;
+  max-width: 520px;
+}
+
+#level {
+  margin-top: 20px;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+#stats {
+  background: #09090b;
+  padding: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  text-align: center;
+  border-top: 1px solid #27272a;
+}
+
+.stat strong {
+  color: #4ade80;
+}
+
+#progress {
+  height: 8px;
+  background: #27272a;
+}
+
+#progressBar {
+  height: 100%;
+  width: 0%;
+  background: #4ade80;
+  transition: width 0.3s;
+}
+</style>
+</head>
+
+<body>
+
+<div id="area" class="idle" role="button" tabindex="0">
+  <h1 id="title">TEST REFLEKSU</h1>
+  <p id="subtitle">
+    Kliknij lub naciśnij Spację, aby rozpocząć.
+    Każdy poziom to jedna próba!
+  </p>
+  <div id="level">Poziom 1 – Początkujący</div>
+</div>
+
+<div id="progress">
+  <div id="progressBar"></div>
+</div>
+
+<div id="stats">
+  <div class="stat">Poziom: <strong id="count">0/5</strong></div>
+  <div class="stat">Ostatni wynik: <strong id="last">—</strong></div>
+  <div class="stat">Średnia: <strong id="avg">—</strong></div>
+  <div class="stat">Najlepszy: <strong id="best">—</strong></div>
+</div>
+
+<script>
+const area = document.getElementById('area');
+const titleEl = document.getElementById('title');
+const subtitleEl = document.getElementById('subtitle');
+const levelEl = document.getElementById('level');
+
+const countEl = document.getElementById('count');
+const lastEl = document.getElementById('last');
+const avgEl = document.getElementById('avg');
+const bestEl = document.getElementById('best');
+const progressBar = document.getElementById('progressBar');
+
+let state = 'idle';
+let timeoutId = null;
+let startTime = 0;
+let currentLevel = 0;
+
+const results = [];
+
+const levels = [
+  { name: 'Początkujący', color: 'level1' },
+  { name: 'Amator', color: 'level2' },
+  { name: 'Zaawansowany', color: 'level3' },
+  { name: 'Ekspert', color: 'level4' },
+  { name: 'Mistrz refleksu', color: 'level5' }
+];
+
+function updateLevel() {
+  if (currentLevel < levels.length) {
+    levelEl.textContent = `Poziom ${currentLevel + 1} – ${levels[currentLevel].name}`;
+  }
+
+  countEl.textContent = `${currentLevel}/5`;
+  progressBar.style.width = `${(currentLevel / 5) * 100}%`;
+}
+
+function setState(next, title, subtitle, extraClass = '') {
+  state = next;
+  area.className = next + (extraClass ? ' ' + extraClass : '');
+  titleEl.textContent = title;
+  subtitleEl.textContent = subtitle;
+}
+
+function updateStats() {
+  if (!results.length) return;
+
+  const last = results[results.length - 1];
+
+  const avg = Math.round(
+    results.reduce((a, b) => a + b, 0) / results.length
+  );
+
+  const best = Math.min(...results);
+
+  lastEl.textContent = `${last} ms`;
+  avgEl.textContent = `${avg} ms`;
+  bestEl.textContent = `${best} ms`;
+}
+
+function startRound() {
+  clearTimeout(timeoutId);
+
+  updateLevel();
+
+  setState(
+    'waiting',
+    'CZEKAJ...',
+    'Nie klikaj! Poczekaj na zmianę koloru.'
+  );
+
+  const delay = 1200 + Math.random() * 2800;
+
+  timeoutId = setTimeout(() => {
+    startTime = performance.now();
+
+    setState(
+      'ready',
+      'TERAZ!',
+      'Kliknij jak najszybciej!',
+      levels[currentLevel].color
+    );
+  }, delay);
+}
+
+function finishGame() {
+  setState(
+    'finished',
+    'GRATULACJE!',
+    'Ukończyłeś wszystkie 5 poziomów! Kliknij, aby zagrać ponownie.'
+  );
+
+  levelEl.textContent = 'Mistrz refleksu – ukończono!';
+  countEl.textContent = '5/5';
+  progressBar.style.width = '100%';
+}
+
+function handleAction() {
+  if (state === 'idle' || state === 'early') {
+    startRound();
+
+  } else if (state === 'waiting') {
+    clearTimeout(timeoutId);
+
+    setState(
+      'early',
+      'ZA WCZEŚNIE!',
+      'Nie zaliczono poziomu. Kliknij, aby spróbować ponownie.'
+    );
+
+  } else if (state === 'ready') {
+    const reaction = Math.round(
+      performance.now() - startTime
+    );
+
+    results.push(reaction);
+    currentLevel++;
+
+    updateStats();
+    updateLevel();
+
+    if (currentLevel >= levels.length) {
+      finishGame();
+    } else {
+      setState(
+        'idle',
+        `${reaction} ms`,
+        `Poziom zaliczony! Następny: ${levels[currentLevel].name}. Kliknij, aby kontynuować.`
+      );
+    }
+
+  } else if (state === 'finished') {
+    currentLevel = 0;
+    results.length = 0;
+
+    lastEl.textContent = '—';
+    avgEl.textContent = '—';
+    bestEl.textContent = '—';
+
+    updateLevel();
+
+    setState(
+      'idle',
+      'TEST REFLEKSU',
+      'Kliknij, aby rozpocząć nową grę!'
+    );
+  }
+}
+
+area.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  handleAction();
+});
+
+window.addEventListener('keydown', e => {
+  if (e.code === 'Space' && !e.repeat) {
+    e.preventDefault();
+    handleAction();
+  }
+});
+
+updateLevel();
+</script>
+
+</body>
+</html>

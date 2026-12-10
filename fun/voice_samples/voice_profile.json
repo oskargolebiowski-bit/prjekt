@@ -1,0 +1,162 @@
+{
+  "audio_gain": 3.2,
+  "noise_rms": 40.0,
+  "custom_aliases": {
+    "LEWY": [
+      "wiele razy",
+      "sprawy",
+      "teraz lewy",
+      "słuchaj"
+    ],
+    "PRAWY": [
+      "sposoby",
+      "rozmowy",
+      "osoby",
+      "naprawdę",
+      "przestań stop",
+      "krowy"
+    ],
+    "DOUBLE": [
+      "podwójne",
+      "podwójny",
+      "spróbujmy",
+      "odwołuję"
+    ],
+    "STOP": [
+      "dobrze",
+      "tak",
+      "stop"
+    ],
+    "START": [
+      "start",
+      "raport",
+      "robert",
+      "przede wszystkim tutaj chodzi"
+    ],
+    "DICTATE_ON": [
+      "otóż",
+      "jesteś",
+      "tekst",
+      "mówisz",
+      "most łączący",
+      "dlatego pis"
+    ],
+    "DICTATE_OFF": [
+      "przestań",
+      "to"
+    ],
+    "MUSIC": [
+      "rozpal muzykę",
+      "pol muzyką",
+      "portfel muzyka",
+      "muzyka"
+    ],
+    "NEXT_TRACK": [
+      "następna",
+      "następną",
+      "dostępność"
+    ],
+    "VOL_UP": [
+      "właśnie i",
+      "rozpocznij",
+      "właśnie",
+      "no właśnie"
+    ],
+    "VOL_DOWN": [
+      "po pierwszej",
+      "po pierwsze",
+      "wymieszaj"
+    ],
+    "MUTE": [
+      "sprzeciw",
+      "polecisz",
+      "wrócisz",
+      "przycisk"
+    ],
+    "SCROLL_DOWN": [
+      "tu",
+      "według",
+      "w dół"
+    ],
+    "SCROLL_UP": [
+      "w górę",
+      "dobra",
+      "góra"
+    ],
+    "ENTER": [
+      "operator"
+    ],
+    "UNDO": [
+      "ostatni",
+      "sophie",
+      "dwa dni"
+    ],
+    "DESKTOP": [
+      "wygląd",
+      "pit"
+    ],
+    "BROWSER": [
+      "przeglądarka",
+      "pracodawca"
+    ],
+    "CAL_VOICE": [
+      "kalibracja",
+      "ponadto że plan lekcji powiem",
+      "głos"
+    ],
+    "CAL_FACE": [
+      "kalibracja",
+      "kalibru się głos",
+      "jeśli wasz kolibra"
+    ],
+    "CLOSE_TAB": [
+      "zamknij",
+      "ostatni"
+    ],
+    "OPEN_PLAN": [
+      "w kategorii"
+    ],
+    "WAKE_SLEEP": [
+      "posłuchaj",
+      "o podział pracy głosują"
+    ],
+    "FULLSCREEN": [
+      "na ekran"
+    ],
+    "WINDOWED": [
+      "piątkowy"
+    ],
+    "TOGGLE_PRIVACY": [
+      "kamera"
+    ]
+  },
+  "sample_files": {
+    "LEWY": "sample_LEWY.wav",
+    "PRAWY": "sample_PRAWY.wav",
+    "DOUBLE": "sample_DOUBLE.wav",
+    "STOP": "sample_STOP.wav",
+    "START": "sample_START.wav",
+    "DICTATE_ON": "sample_DICTATE_ON.wav",
+    "DICTATE_OFF": "sample_DICTATE_OFF.wav",
+    "MUSIC": "sample_MUSIC.wav",
+    "NEXT_TRACK": "sample_NEXT_TRACK.wav",
+    "VOL_UP": "sample_VOL_UP.wav",
+    "VOL_DOWN": "sample_VOL_DOWN.wav",
+    "MUTE": "sample_MUTE.wav",
+    "SCROLL_DOWN": "sample_SCROLL_DOWN.wav",
+    "SCROLL_UP": "sample_SCROLL_UP.wav",
+    "ENTER": "sample_ENTER.wav",
+    "UNDO": "sample_UNDO.wav",
+    "DESKTOP": "sample_DESKTOP.wav",
+    "BROWSER": "sample_BROWSER.wav",
+    "CAL_VOICE": "sample_CAL_VOICE.wav",
+    "CAL_FACE": "sample_CAL_FACE.wav",
+    "CLOSE_TAB": "sample_CLOSE_TAB.wav",
+    "OPEN_PLAN": "sample_OPEN_PLAN.wav",
+    "WAKE_SLEEP": "sample_WAKE_SLEEP.wav",
+    "FULLSCREEN": "sample_FULLSCREEN.wav",
+    "WINDOWED": "sample_WINDOWED.wav",
+    "TOGGLE_PRIVACY": "sample_TOGGLE_PRIVACY.wav"
+  },
+  "disabled_commands": []
+}

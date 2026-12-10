@@ -1,0 +1,17 @@
+{
+  "audio_gain": 0.85,
+  "noise_rms": 95.98,
+  "custom_aliases": {
+    "WAKE_SLEEP": [
+      "dlatego że byli to"
+    ],
+    "LEWY": [
+      "panie"
+    ]
+  },
+  "sample_files": {
+    "WAKE_SLEEP": "sample_WAKE_SLEEP.wav",
+    "LEWY": "sample_LEWY.wav"
+  },
+  "disabled_commands": []
+}
